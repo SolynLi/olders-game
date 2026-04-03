@@ -39,9 +39,9 @@ interface Stats {
 const PILLS: Pill[] = [
   { id: 'p1', name: '红色圆片', type: 'red', target: 'breakfast' },
   { id: 'p2', name: '蓝色胶囊', type: 'blue', target: 'dinner' },
-  { id: 'p3', name: '白色方片', type: 'white', target: 'lunch' },
+  { id: 'p3', name: '白色方片A', type: 'white', target: 'lunch' },
   { id: 'p4', name: '黄色维生素', type: 'yellow', target: 'bedtime' },
-  { id: 'd1', name: '干扰物A', type: 'white', target: 'none', isDistractor: true },
+  { id: 'd1', name: '白色方片B', type: 'white', target: 'none', isDistractor: true },
   { id: 'd2', name: '干扰物B', type: 'red', target: 'none', isDistractor: true }
 ];
 
@@ -54,7 +54,7 @@ const BOXES = [
 
 export default function App() {
   const [phase, setPhase] = useState<'welcome' | 'memory' | 'training' | 'report'>('welcome');
-  const [memoryTimer, setMemoryTimer] = useState(3);
+  const [memoryTimer, setMemoryTimer] = useState(10);
   const [gameTimer, setGameTimer] = useState(0);
   const [completedPills, setCompletedPills] = useState<string[]>([]);
   const [isRuleChanged, setIsRuleChanged] = useState(false);
@@ -86,7 +86,7 @@ export default function App() {
   // --- Handlers ---
   const startMemoryPhase = () => {
     setPhase('memory');
-    let count = 3;
+    let count = 10;
     const timer = setInterval(() => {
       count--;
       setMemoryTimer(count);
